@@ -333,3 +333,24 @@ button, input, select { font-family: inherit; }
   .smart-orbit { width: min(78vw, 280px); }
   .smart-products__heading { align-items: flex-start; flex-direction: column; }
 }
+
+
+.product__compatibility {
+  margin: 22px 0;
+  padding: 20px 22px;
+  border: 1px solid rgba(33,75,62,.14);
+  border-radius: 18px;
+  background: #f0f4ec;
+}
+.product__compatibility ul { margin: 12px 0 0; padding-left: 20px; color: #53645a; line-height: 1.75; }
+.product__compatibility li + li { margin-top: 6px; }
+.product__price-note { font-size: .82rem; color: #778278; }
+.product__availability-note {
+  margin: 18px 0;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #fff7e7;
+  color: #765a2d;
+  font-size: .9rem;
+  line-height: 1.6;
+}
