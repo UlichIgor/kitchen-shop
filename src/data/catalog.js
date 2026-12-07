@@ -74,6 +74,7 @@ export const SECTIONS = [
     desc: "Інтелектуальне освітлення, безпека, клімат і керування оселею зі смартфона.",
     subsections: [
       { id: "smart-lighting", name: "Розумне освітлення", emoji: "💡" },
+      { id: "smart-sockets", name: "Розумні розетки", emoji: "🔌" },
       { id: "smart-security", name: "Безпека та датчики", emoji: "🛡️" },
       { id: "smart-climate", name: "Клімат і комфорт", emoji: "🌡️" },
       { id: "smart-control", name: "Хаби та керування", emoji: "📱" },
@@ -449,16 +450,16 @@ export const PRODUCTS = [
   /* ---------- РОЗУМНИЙ ДІМ: РЕАЛЬНІ МОДЕЛІ ---------- */
   {
     id: 48, section: "smart-home", sub: "smart-lighting", emoji: "💡", brand: "TP-Link", model: "Tapo L530E",
-    name: "Розумна LED-лампа TP-Link Tapo L530E E27", price: 499, color: "#e8f4d6",
+    name: "Розумна LED-лампа TP-Link Tapo L530E E27", price: 499, catalogOnly: true, color: "#e8f4d6",
     image: "https://s.yimg.com/zp/MerchandiseImages/62C222BFB1-SP-12014973.jpg",
     desc: "Кольорова Wi-Fi лампа для сценаріїв освітлення: змінюйте яскравість і відтінок, задавайте розклад та керуйте світлом зі смартфона без окремого хаба.",
-    specs: [["Бренд / модель", "TP-Link Tapo L530E"], ["Цоколь", "E27"], ["Потужність", "8,7 Вт"], ["Світловий потік", "806 лм"], ["Кольори", "До 16 млн"], ["Підключення", "Wi-Fi 2,4 ГГц"], ["Керування", "Tapo App, Google Assistant, Amazon Alexa"]],
+    specs: [["Бренд / модель", "TP-Link Tapo L530E"], ["Цоколь", "E27"], ["Потужність", "8,3 Вт"], ["Світловий потік", "806 лм"], ["Кольори", "До 16 млн"], ["Підключення", "Wi-Fi 2,4 ГГц"], ["Керування", "Tapo App, Google Assistant, Amazon Alexa"]],
     compatibility: ["Працює напряму через Wi-Fi 2,4 ГГц — хаб не потрібен", "Керується через застосунок TP-Link Tapo", "Голосове керування Google Assistant та Amazon Alexa"],
     priceReference: "Орієнтир за українською пропозицією ELMIR; перевіряйте актуальну ціну та наявність.", priceSourceUrl: "https://elmir.ua/ua/smart_house/",
   },
   {
-    id: 49, section: "smart-home", sub: "smart-lighting", emoji: "🔌", brand: "TP-Link", model: "Tapo P110",
-    name: "Розумна Wi-Fi розетка TP-Link Tapo P110 з моніторингом енергії", price: 559, color: "#e5edf3",
+    id: 49, section: "smart-home", sub: "smart-sockets", emoji: "🔌", brand: "TP-Link", model: "Tapo P110",
+    name: "Розумна Wi-Fi розетка TP-Link Tapo P110 з моніторингом енергії", price: 559, catalogOnly: true, color: "#e5edf3",
     image: "https://static.tp-link.com/upload/image-line/01_large_20210910081715c_normal_20220816133031q.jpg",
     desc: "Керуйте живленням побутових приладів дистанційно, створюйте таймери та розклади, а також відстежуйте споживання електроенергії.",
     specs: [["Бренд / модель", "TP-Link Tapo P110"], ["Максимальне навантаження", "До 16 А / 3680 Вт"], ["Підключення", "Wi-Fi 2,4 ГГц"], ["Моніторинг", "Споживання електроенергії"], ["Керування", "Tapo App, Google Assistant, Amazon Alexa"], ["Додатковий хаб", "Не потрібен"]],
@@ -467,7 +468,7 @@ export const PRODUCTS = [
   },
   {
     id: 50, section: "smart-home", sub: "smart-security", emoji: "🛡️", brand: "Aqara", model: "Door and Window Sensor T1 (DW-S03D)",
-    name: "Датчик відкриття дверей і вікон Aqara T1", price: 679, color: "#e1edf0",
+    name: "Датчик відкриття дверей і вікон Aqara T1", price: 679, catalogOnly: true, color: "#e1edf0",
     image: "https://store-support.aqara.com/cdn/shop/files/door-and-window-sensor-t1_Product_Picture.png?v=1751276818&width=533",
     desc: "Компактний магнітний датчик повідомляє про відкриття або закриття дверей і вікон та допомагає запускати автоматичні сценарії безпеки.",
     specs: [["Бренд / модель", "Aqara Door and Window Sensor T1 (DW-S03D)"], ["Тип", "Магнітний датчик відкриття"], ["Зв'язок", "Zigbee"], ["Живлення", "Батарейка"], ["Монтаж", "На дверну коробку або віконну раму"], ["Екосистема", "Aqara Home"]],
@@ -476,7 +477,7 @@ export const PRODUCTS = [
   },
   {
     id: 51, section: "smart-home", sub: "smart-security", emoji: "📷", brand: "TP-Link", model: "Tapo C200",
-    name: "Поворотна Wi-Fi камера TP-Link Tapo C200 Full HD", price: 1599, color: "#e5e9ed",
+    name: "Поворотна Wi-Fi камера TP-Link Tapo C200 Full HD", price: 1599, catalogOnly: true, color: "#e5e9ed",
     image: "https://www.pbtech.com/au/imgprod/C/C/CCTTPL1200__1.jpg",
     desc: "Домашня камера з поворотом і нахилом для віддаленого огляду кімнати, нічного бачення, виявлення руху та двостороннього аудіозв'язку.",
     specs: [["Бренд / модель", "TP-Link Tapo C200"], ["Роздільна здатність", "Full HD 1920×1080"], ["Поворот", "360° по горизонталі"], ["Підключення", "Wi-Fi 2,4 ГГц"], ["Нічне бачення", "ІЧ до 9 м"], ["Зберігання", "microSD, до 512 ГБ"], ["Керування", "Tapo App"]],
@@ -485,16 +486,16 @@ export const PRODUCTS = [
   },
   {
     id: 52, section: "smart-home", sub: "smart-climate", emoji: "🌡️", brand: "TP-Link", model: "Tapo T315",
-    name: "Датчик температури та вологості TP-Link Tapo T315", price: 1499, color: "#f5ead8",
+    name: "Датчик температури та вологості TP-Link Tapo T315", price: 1499, catalogOnly: true, color: "#f5ead8",
     image: "https://pcbox.vtexassets.com/arquivos/ids/646154-853-853/TAPO-T315_GAL_1.jpg?v=638206922610830000",
     desc: "Датчик із дисплеєм для контролю температури та вологості в кімнаті. Допомагає стежити за мікрокліматом і запускати автоматизації в системі Tapo.",
-    specs: [["Бренд / модель", "TP-Link Tapo T315"], ["Вимірювання", "Температура та відносна вологість"], ["Дисплей", "LCD"], ["Екосистема", "TP-Link Tapo"], ["Підключення", "Низькоенергетичний бездротовий зв'язок Tapo"], ["Хаб", "Потрібен сумісний Tapo Hub; перевірте підтримку конкретної версії"]],
+    specs: [["Бренд / модель", "TP-Link Tapo T315"], ["Вимірювання", "Температура та відносна вологість"], ["Дисплей", "2,7-дюймовий E-Ink"], ["Екосистема", "TP-Link Tapo"], ["Підключення", "Низькоенергетичний бездротовий зв'язок Tapo"], ["Хаб", "Потрібен сумісний Tapo Hub; перевірте підтримку конкретної версії"]],
     compatibility: ["Працює в екосистемі TP-Link Tapo через сумісний Tapo Hub", "Не сумісний напряму з Aqara Zigbee Hub", "Перед купівлею перевірте сумісність версії датчика з вашим Tapo Hub"],
     priceReference: "Орієнтир за українською пропозицією ELMIR; перевіряйте актуальну ціну та наявність.", priceSourceUrl: "https://elmir.ua/ua/smart_house/",
   },
   {
     id: 53, section: "smart-home", sub: "smart-control", emoji: "⌂", brand: "Aqara", model: "Hub M3 (HM-G01D)",
-    name: "Центральний хаб розумного дому Aqara Hub M3", price: 7299, color: "#e4ecdf",
+    name: "Центральний хаб розумного дому Aqara Hub M3", price: 7299, catalogOnly: true, color: "#e4ecdf",
     image: "https://slimhuisje.nl/cdn/shop/files/61sFQ557qNL._AC_SL1500.jpg?v=1744098143&width=1500",
     desc: "Центр керування екосистемою розумного дому. Об'єднує пристрої Aqara Zigbee, Thread та сумісні Matter-пристрої, підтримує локальні автоматизації й інфрачервоне керування.",
     specs: [["Бренд / модель", "Aqara Hub M3 (HM-G01D)"], ["Протоколи", "Zigbee 3.0, Thread, Matter, Wi-Fi 2,4/5 ГГц, Bluetooth 5.1"], ["Підключення", "Wi-Fi, Ethernet/PoE, USB-C"], ["Кількість пристроїв", "До 127 Thread/Zigbee пристроїв (залежить від конфігурації)"], ["Функції", "Matter Controller / Bridge, IR-керування, локальна автоматизація"], ["Екосистеми", "Aqara Home, Apple Home, Google Home, Alexa, SmartThings"]],
