@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 export default function ProductImage({ product, className = "" }) {
   const [imageFailed, setImageFailed] = useState(false);
   const imageSrc = product.image
-    ? `${import.meta.env.BASE_URL}${product.image.replace(/^\/+/, "")}`
+    ? (/^https?:\/\//i.test(product.image) ? product.image : `${import.meta.env.BASE_URL}${product.image.replace(/^\/+/, "")}`)
     : "";
 
   useEffect(() => {
