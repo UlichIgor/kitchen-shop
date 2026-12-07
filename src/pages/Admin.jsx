@@ -285,9 +285,9 @@ export default function Admin() {
         <button className="btn" type="submit" disabled={saving === "new-product"}>{saving === "new-product" ? "Додавання…" : "Зберегти товар"}</button>
       </form>}
       <div className="admin-filters"><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Пошук товару…" aria-label="Пошук товару" /></div>
-      <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Товар</th><th>Ціна, грн</th><th>Залишок</th><th>Видимість</th><th>Зберегти</th></tr></thead><tbody>
-        {filteredProducts.map((product) => <ProductRow key={product.id} product={product} saving={saving === product.id} onSave={updateProduct} />)}
-        {filteredProducts.length === 0 && <tr><td colSpan="5" className="admin-no-results">Нічого не знайдено.</td></tr>}
+      <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Назва й опис</th><th>Категорія</th><th>Зображення URL</th><th>Ціна, грн</th><th>Залишок</th><th>Видимість</th><th>Зберегти</th></tr></thead><tbody>
+        {filteredProducts.map((product) => <ProductRow key={product.id} product={product} categories={categories} saving={saving === product.id} onSave={updateProduct} />)}
+        {filteredProducts.length === 0 && <tr><td colSpan="7" className="admin-no-results">Нічого не знайдено.</td></tr>}
       </tbody></table></div>
     </section> : <section className="admin-panel">
       <div className="admin-panel__head"><div><h2>Категорії каталогу</h2><p>Створення, перейменування та приховування категорій.</p></div></div>
@@ -316,15 +316,41 @@ function CategoryRow({ category, saving, onSave }) {
   return <tr><td><input className="admin-cell-input" value={name} onChange={(e) => setName(e.target.value)} aria-label="Назва категорії" /></td><td><input className="admin-cell-input" value={slug} onChange={(e) => setSlug(e.target.value)} aria-label="Slug категорії" /></td><td>{category.parent_id ? "Підкатегорія" : "Основна"}</td><td><label className="admin-toggle"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />{active ? "Активна" : "Прихована"}</label></td><td><button className="btn btn--sm" disabled={saving || !name.trim() || !slug.trim()} onClick={() => onSave(category.id, { name: name.trim(), slug: slug.trim(), is_active: active })}>{saving ? "…" : "Зберегти"}</button></td></tr>;
 }
 
-function ProductRow({ product, saving, onSave }) {
+function ProductRow({ product, categories, saving, onSave }) {
+  const [name, setName] = useState(product.name || "");
+  const [description, setDescription] = useState(product.description || "");
+  const [categoryId, setCategoryId] = useState(product.category_id || "");
+  const [imageUrl, setImageUrl] = useState(product.image_url || "");
   const [price, setPrice] = useState(String(product.price ?? ""));
   const [stock, setStock] = useState(String(product.stock_quantity ?? 0));
   const [active, setActive] = useState(Boolean(product.is_active));
-  useEffect(() => { setPrice(String(product.price ?? "")); setStock(String(product.stock_quantity ?? 0)); setActive(Boolean(product.is_active)); }, [product]);
-  return <tr><td><strong>{product.name}</strong><small>{product.sku || `ID: ${product.legacy_id ?? product.id}`}</small></td>
+  useEffect(() => {
+    setName(product.name || "");
+    setDescription(product.description || "");
+    setCategoryId(product.category_id || "");
+    setImageUrl(product.image_url || "");
+    setPrice(String(product.price ?? ""));
+    setStock(String(product.stock_quantity ?? 0));
+    setActive(Boolean(product.is_active));
+  }, [product]);
+  const valid = name.trim() && categoryId && Number.isFinite(Number(price)) && Number(price) >= 0 &&
+    Number.isInteger(Number(stock)) && Number(stock) >= 0;
+  return <tr>
+    <td>
+      <input className="admin-cell-input" value={name} onChange={(e) => setName(e.target.value)} aria-label={`Назва ${product.name}`} />
+      <textarea className="admin-cell-input" rows="3" value={description} onChange={(e) => setDescription(e.target.value)} aria-label={`Опис ${product.name}`} />
+      <small>{product.sku || `ID: ${product.legacy_id ?? product.id}`}</small>
+    </td>
+    <td><select className="admin-cell-input" value={categoryId} onChange={(e) => setCategoryId(e.target.value)} aria-label={`Категорія ${product.name}`}>
+      {categories.filter((category) => category.is_active).map((category) => <option key={category.id} value={category.id}>{category.parent_id ? "— " : ""}{category.name}</option>)}
+    </select></td>
+    <td><input className="admin-cell-input" type="url" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="https://…" aria-label={`URL зображення ${product.name}`} /></td>
     <td><input className="admin-cell-input" type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} aria-label={`Ціна ${product.name}`} /></td>
     <td><input className="admin-cell-input" type="number" min="0" step="1" value={stock} onChange={(e) => setStock(e.target.value)} aria-label={`Залишок ${product.name}`} /></td>
     <td><label className="admin-toggle"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} /> {active ? "Активний" : "Прихований"}</label></td>
-    <td><button className="btn btn--sm" disabled={saving || !Number.isFinite(Number(price)) || Number(price) < 0 || !Number.isInteger(Number(stock)) || Number(stock) < 0} onClick={() => onSave(product.id, { price: Number(price), stock_quantity: Number(stock), is_active: active })}>{saving ? "…" : "Зберегти"}</button></td>
+    <td><button className="btn btn--sm" disabled={saving || !valid} onClick={() => onSave(product.id, {
+      name: name.trim(), description: description.trim(), category_id: categoryId,
+      image_url: imageUrl.trim() || null, price: Number(price), stock_quantity: Number(stock), is_active: active,
+    })}>{saving ? "…" : "Зберегти"}</button></td>
   </tr>;
 }
