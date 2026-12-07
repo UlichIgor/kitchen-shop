@@ -25,6 +25,10 @@ function normalizeCatalog(categories, rows) {
     return { ...original, id: category.slug, name: category.name, dbId: category.id, subsections };
   });
 
+  const knownSectionIds = new Set(sections.map((item) => item.id));
+  const fallbackSmartSection = FALLBACK_SECTIONS.filter((item) => item.id === "smart-home" && !knownSectionIds.has(item.id));
+  sections.push(...fallbackSmartSection);
+
   const fallbackById = new Map(FALLBACK_PRODUCTS.map((item) => [Number(item.id), item]));
   const products = rows.map((row) => {
     const category = categoryById.get(row.category_id);
@@ -51,7 +55,13 @@ function normalizeCatalog(categories, rows) {
       active: row.is_active,
     };
   });
-  return { sections, products };
+  // Smart-home showcase items remain consultation-only until real stock, price and
+  // database product records are configured by the administrator.
+  const databaseLegacyIds = new Set(products.map((item) => Number(item.id)));
+  const smartHomeShowcase = FALLBACK_PRODUCTS.filter((item) =>
+    item.section === "smart-home" && !databaseLegacyIds.has(Number(item.id))
+  );
+  return { sections, products: [...products, ...smartHomeShowcase] };
 }
 
 export function CatalogProvider({ children }) {
