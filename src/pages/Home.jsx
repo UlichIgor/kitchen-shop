@@ -16,12 +16,17 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="container hero__inner">
-          <h1>Товари для дому — від ремонту до дверей і вікон</h1>
+          <span className="hero__eyebrow">Простір продуманих рішень</span>
+          <h1>Дім починається з правильного вибору.</h1>
           <p>
             Матеріали для ремонту, кухонна техніка, посуд, двері та вікна для будинку й квартири.
             Обирайте потрібне у каталозі та додавайте товари до кошика.
           </p>
-          <Link to="/catalog" className="btn btn--light">Перейти до каталогу</Link>
+          <div className="hero__actions">
+            <Link to="/catalog" className="btn btn--light">Відкрити каталог <span aria-hidden="true">↗</span></Link>
+            <Link to="/sales" className="btn btn--ghost btn--hero-ghost">Переглянути акції</Link>
+          </div>
+          <div className="hero__note"><strong>Kitchen Shop</strong><span>Рішення для дому, ремонту та щоденного комфорту</span></div>
         </div>
       </section>
 
