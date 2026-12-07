@@ -53,6 +53,7 @@ export default function Product() {
           <h1 className="page__title">{product.name}</h1>
           <Price product={product} size="lg" />
           <p className="product__desc">{product.desc}</p>
+          {product.priceReference && <p className="product__desc product__price-note">{product.priceReference}</p>}
 
           {!product.priceOnRequest && <div className="product__buy">
             <div className="qty qty--lg">
@@ -73,6 +74,13 @@ export default function Product() {
           </div>}
 
           {product.priceOnRequest && <p className="product__desc">Щоб дізнатися актуальну вартість, зв’яжіться з нами для консультації.</p>}
+
+          {product.compatibility?.length > 0 && (
+            <section className="product__compatibility">
+              <h2 className="product__h">Сумісність та підключення</h2>
+              <ul>{product.compatibility.map((item) => <li key={item}>{item}</li>)}</ul>
+            </section>
+          )}
 
           {product.specs?.length > 0 && (
             <>
