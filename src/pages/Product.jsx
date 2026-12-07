@@ -55,7 +55,7 @@ export default function Product() {
           <p className="product__desc">{product.desc}</p>
           {product.priceReference && <p className="product__desc product__price-note">{product.priceReference}</p>}
 
-          {!product.priceOnRequest && <div className="product__buy">
+          {!product.priceOnRequest && !product.catalogOnly && <div className="product__buy">
             <div className="qty qty--lg">
               <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Менше">−</button>
               <span>{qty}</span>
@@ -74,6 +74,7 @@ export default function Product() {
           </div>}
 
           {product.priceOnRequest && <p className="product__desc">Щоб дізнатися актуальну вартість, зв’яжіться з нами для консультації.</p>}
+          {product.catalogOnly && <p className="product__availability-note">Ціна наведена як орієнтир з українських магазинів. Наявність і можливість онлайн-замовлення потрібно підтвердити перед покупкою.</p>}
 
           {product.compatibility?.length > 0 && (
             <section className="product__compatibility">
