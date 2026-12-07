@@ -7,7 +7,7 @@
   place-items: center;
   width: 100%;
   overflow: hidden;
-  img { width: 100%; height: 100%; object-fit: cover, center; }
+  img { width: 100%; height: 100%; object-fit: cover; }
 }
 
 .pimg__emoji { font-size: clamp(3rem, 9vw, 4.5rem); line-height: 1; }
