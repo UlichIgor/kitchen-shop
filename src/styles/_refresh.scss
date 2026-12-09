@@ -97,10 +97,7 @@ button, input, select { font-family: inherit; }
 // Home hero — cinematic dark-green editorial panel
 .hero {
   position: relative; isolation: isolate; overflow: hidden; color: white;
-  background:
-    radial-gradient(ellipse at 78% 38%, rgba(212,243,106,.19), transparent 31%),
-    radial-gradient(ellipse at 100% 100%, rgba(93,139,111,.38), transparent 42%),
-    linear-gradient(115deg, #142c26 0%, #214b3e 58%, #2e5a48 100%);
+  background: url("/img/hero-bg.webp") center / cover no-repeat;
 }
 .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
 .hero::before {
@@ -227,10 +224,7 @@ button, input, select { font-family: inherit; }
 
 /* SMART HOME visual direction */
 .hero {
-  background:
-    radial-gradient(circle at 78% 44%, rgba(173,255,72,.22), transparent 25%),
-    radial-gradient(circle at 92% 12%, rgba(39,196,174,.22), transparent 30%),
-    linear-gradient(118deg, #101b1b 0%, #142b2b 48%, #17463d 100%);
+  background: url("/img/hero-bg.webp") center / cover no-repeat;
 }
 .hero::before {
   border-color: rgba(173,255,72,.22);
