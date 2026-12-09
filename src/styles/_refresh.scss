@@ -374,3 +374,30 @@ button, input, select { font-family: inherit; }
     justify-content: center;
   }
 }
+
+
+/* Hero actions: align CTA buttons to the bottom-right corner */
+.hero--banner .hero__inner {
+  align-items: flex-end;
+}
+.hero--banner .hero__actions {
+  align-self: flex-end;
+  justify-content: flex-end;
+  margin-left: auto;
+  margin-right: 0;
+}
+@media (max-width: 700px) {
+  .hero--banner .hero__inner {
+    align-items: flex-end;
+  }
+  .hero--banner .hero__actions {
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-end;
+    margin-left: auto;
+    padding-bottom: 0;
+  }
+  .hero--banner .hero__actions .btn {
+    flex: 0 1 auto;
+  }
+}
