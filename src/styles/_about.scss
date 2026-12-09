@@ -8,7 +8,7 @@
   color: #fff;
   background:
     linear-gradient(110deg, rgba(20, 32, 29, 0.92), rgba(20, 32, 29, 0.62)),
-    url("/img/hero-bg.jpg") center / cover;
+    url("/kitchen-shop/img/hero-bg.webp") center / cover;
 }
 
 .about-hero__inner {
@@ -61,7 +61,7 @@
   border-radius: $radius;
   background:
     linear-gradient(0deg, rgba(16, 28, 25, 0.78), rgba(16, 28, 25, 0.02)),
-    url("/img/hero-bg.jpg") center / cover;
+    url("/kitchen-shop/img/hero-bg.webp") center / cover;
   box-shadow: $shadow;
   @include up($bp-md) { min-height: 360px; }
 }
