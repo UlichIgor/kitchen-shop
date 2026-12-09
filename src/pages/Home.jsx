@@ -14,19 +14,18 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero--banner">
         <div className="container hero__inner">
-          <span className="hero__eyebrow">KITCHEN SHOP · SMART LIVING</span>
-          <h1>Твій дім. Твої правила. Розумні технології.</h1>
-          <p>
-            Створи простір, який думає разом із тобою: керуй світлом, безпекою та кліматом
-            зі смартфона. Відкрий для себе новий рівень щоденного комфорту.
-          </p>
+          <img
+            className="hero__image"
+            src={`${import.meta.env.BASE_URL}img/Smart%20Home.webp`}
+            alt="Створюємо простір, у якому хочеться жити — розумний дім, комфорт, безпека та автоматизація"
+            fetchPriority="high"
+          />
           <div className="hero__actions">
             <Link to="/catalog/smart-home" className="btn btn--light">Обрати для розумного дому <span aria-hidden="true">↗</span></Link>
-            <Link to="/catalog" className="btn btn--ghost btn--hero-ghost">Усі товари</Link>
+            <Link to="/catalog" className="btn btn--ghost">Усі товари</Link>
           </div>
-          <div className="hero__note"><strong>SMART HOME</strong><span>Освітлення · Безпека · Клімат · Автоматизація</span></div>
         </div>
       </section>
 
