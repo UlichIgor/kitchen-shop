@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getSection, getSub } from "../data/catalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
@@ -12,7 +11,7 @@ import { setPageSeo } from "../utils/seo.js";
 
 export default function Product() {
   const { id } = useParams();
-  const { products: PRODUCTS, loading } = useCatalog();
+  const { products: PRODUCTS, sections: SECTIONS, loading } = useCatalog();
   const product = PRODUCTS.find((item) => String(item.id) === String(id));
   const { add, openCart } = useCart();
   const [qty, setQty] = useState(1);
@@ -30,8 +29,8 @@ export default function Product() {
   if (!product && loading) return <div className="container page"><p>Завантажуємо товар…</p></div>;
   if (!product) return <NotFound />;
 
-  const section = getSection(product.section);
-  const sub = getSub(product.section, product.sub);
+  const section = SECTIONS.find((item) => item.id === product.section) || null;
+  const sub = section?.subsections.find((item) => item.id === product.sub) || null;
   const related = PRODUCTS.filter((p) => p.sub === product.sub && p.id !== product.id).slice(0, 4);
 
   return (
@@ -39,8 +38,8 @@ export default function Product() {
       <Breadcrumbs
         items={[
           { label: "Каталог", to: "/catalog" },
-          { label: section.name, to: `/catalog/${section.id}` },
-          { label: sub.name, to: `/catalog/${section.id}/${sub.id}` },
+          ...(section ? [{ label: section.name, to: `/catalog/${section.id}` }] : []),
+          ...(sub ? [{ label: sub.name, to: `/catalog/${section.id}/${sub.id}` }] : []),
           { label: product.name },
         ]}
       />
@@ -49,7 +48,7 @@ export default function Product() {
         <ProductImage product={product} className="product__img" />
 
         <div className="product__info">
-          <span className="card__cat">{sub.name}</span>
+          <span className="card__cat">{sub?.name || section?.name || "Каталог"}</span>
           <h1 className="page__title">{product.name}</h1>
           <Price product={product} size="lg" />
           <p className="product__desc">{product.desc}</p>
