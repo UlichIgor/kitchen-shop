@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getSection, getSub } from "../data/catalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
@@ -19,8 +18,8 @@ export default function Catalog({ salesMode = false }) {
   const [saleSection, setSaleSection] = useState("");
   const [saleSub, setSaleSub] = useState("");
 
-  const section = sectionId ? getSection(sectionId) : null;
-  const sub = section && subId ? getSub(sectionId, subId) : null;
+  const section = sectionId ? SECTIONS.find((item) => item.id === sectionId) || null : null;
+  const sub = section && subId ? section.subsections.find((item) => item.id === subId) || null : null;
 
   const products = useMemo(() => {
     let list = PRODUCTS.filter(
@@ -37,7 +36,7 @@ export default function Catalog({ salesMode = false }) {
     if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
     if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "uk"));
     return list;
-  }, [sectionId, subId, query, sort, onlySale, salesMode, saleSection, saleSub]);
+  }, [PRODUCTS, sectionId, subId, query, sort, onlySale, salesMode, saleSection, saleSub]);
 
   const crumbs = salesMode
     ? [{ label: "Акції" }]
