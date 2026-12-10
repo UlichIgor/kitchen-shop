@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { SECTIONS } from "../data/catalog.js";
+import { useCatalog } from "../context/CatalogContext.jsx";
 import { useEffect } from "react";
 import { setPageSeo } from "../utils/seo.js";
 
 export default function About() {
+  const { sections: SECTIONS } = useCatalog();
   useEffect(() => {
     setPageSeo({
       title: "Про нас — Kitchen Shop",
