@@ -52,6 +52,10 @@ function normalizeCatalog(categories, rows) {
       stock: Number(row.stock_quantity) || 0,
       priceEstimated: Boolean(metadata.price_estimated ?? original.priceEstimated),
       priceOnRequest: Boolean(metadata.price_on_request ?? original.priceOnRequest),
+      priceReference: metadata.price_reference || original.priceReference || "",
+      priceSourceUrl: metadata.price_source_url || original.priceSourceUrl || "",
+      priceSourceName: metadata.price_source_name || original.priceSourceName || "",
+      priceCheckedAt: metadata.price_checked_at || original.priceCheckedAt || "",
       active: row.is_active,
     };
   });
