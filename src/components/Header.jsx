@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { SECTIONS } from "../data/catalog.js";
+import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 export default function Header() {
+  const { sections: SECTIONS } = useCatalog();
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const { count, openCart } = useCart();
