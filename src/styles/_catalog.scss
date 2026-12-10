@@ -25,6 +25,8 @@
 
 .price__unit { color: $c-muted; font-size: 0.85rem; }
 .price__old { color: $c-muted; font-size: 0.85rem; }
+.price__reference { display: flex; flex-wrap: wrap; gap: 0.2rem 0.65rem; width: 100%; margin-top: 0.25rem; color: $c-muted; font-size: 0.72rem; font-weight: 400; }
+.price__reference a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 // ===== Сітка та картка товару =====
 .grid {
