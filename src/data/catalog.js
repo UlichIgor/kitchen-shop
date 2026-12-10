@@ -460,7 +460,7 @@ export const PRODUCTS = [
   {
     id: 49, section: "smart-home", sub: "smart-sockets", emoji: "🔌", brand: "TP-Link", model: "Tapo P110",
     name: "Розумна Wi-Fi розетка TP-Link Tapo P110 з моніторингом енергії", price: 559, catalogOnly: true, color: "#e5edf3",
-    image: "https://static.tp-link.com/upload/image-line/01_large_20210910081715c_normal_20220816133031q.jpg",
+    image: "/img/TP-Link Tapo P110 Smart Wi-Fi Plug with Energy Monitoring.webp",
     desc: "Керуйте живленням побутових приладів дистанційно, створюйте таймери та розклади, а також відстежуйте споживання електроенергії.",
     specs: [["Бренд / модель", "TP-Link Tapo P110"], ["Максимальне навантаження", "До 16 А / 3680 Вт"], ["Підключення", "Wi-Fi 2,4 ГГц"], ["Моніторинг", "Споживання електроенергії"], ["Керування", "Tapo App, Google Assistant, Amazon Alexa"], ["Додатковий хаб", "Не потрібен"]],
     compatibility: ["Працює самостійно через Wi-Fi 2,4 ГГц", "Керується в екосистемі TP-Link Tapo", "Не є Zigbee-пристроєм і не потребує Aqara Hub"],
