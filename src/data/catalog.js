@@ -478,7 +478,7 @@ export const PRODUCTS = [
   {
     id: 51, section: "smart-home", sub: "smart-security", emoji: "📷", brand: "TP-Link", model: "Tapo C200",
     name: "Поворотна Wi-Fi камера TP-Link Tapo C200 Full HD", price: 1599, catalogOnly: true, color: "#e5e9ed",
-    image: "https://www.pbtech.com/au/imgprod/C/C/CCTTPL1200__1.jpg",
+    image: "/img/TP-Link Tapo C200 Full HD.webp",
     desc: "Домашня камера з поворотом і нахилом для віддаленого огляду кімнати, нічного бачення, виявлення руху та двостороннього аудіозв'язку.",
     specs: [["Бренд / модель", "TP-Link Tapo C200"], ["Роздільна здатність", "Full HD 1920×1080"], ["Поворот", "360° по горизонталі"], ["Підключення", "Wi-Fi 2,4 ГГц"], ["Нічне бачення", "ІЧ до 9 м"], ["Зберігання", "microSD, до 512 ГБ"], ["Керування", "Tapo App"]],
     compatibility: ["Працює через Wi-Fi та застосунок Tapo — окремий хаб не потрібен", "Підтримує Google Assistant та Amazon Alexa", "Не є камерою Aqara та не підключається як Zigbee-датчик до Aqara Hub"],
